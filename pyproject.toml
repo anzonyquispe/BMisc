@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bmisc"
+version = "1.4.8"
+description = "Miscellaneous functions for panel data, quantiles, and printing results - Python port of the R BMisc package"
+readme = "README.md"
+license = {text = "GPL-2.0"}
+authors = [
+    {name = "Brantly Callaway", email = "brantly.callaway@uga.edu"},
+]
+maintainers = [
+    {name = "Anzony Quispe", email = "anzony.quispe@example.com"},
+]
+keywords = [
+    "panel data",
+    "econometrics",
+    "quantiles",
+    "distribution functions",
+    "bootstrap",
+    "difference-in-differences",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.20.0",
+    "pandas>=1.3.0",
+    "scipy>=1.7.0",
+    "numba>=0.54.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/bcallaway11/BMisc"
+Documentation = "https://bcallaway11.github.io/BMisc/"
+Repository = "https://github.com/bcallaway11/BMisc"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.black]
+line-length = 88
+target-version = ['py39', 'py310', 'py311', 'py312']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
